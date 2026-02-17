@@ -1,13 +1,13 @@
-FROM nginx:alpine
+FROM python:3.11-slim
 
-# Copie ton image dans le répertoire de Nginx
-COPY rectangle.png /usr/share/nginx/html/
+WORKDIR /app
 
-# Optionnel : Copie le fichier index.html si tu en as un
-COPY index.html /usr/share/nginx/html/
+COPY requirements.txt .
+RUN pip install -r requirements.txt
 
-# Expose le port 80
-EXPOSE 80
+COPY app.py .
+COPY rectangle.png .
 
-# Nginx démarre automatiquement avec l'image de base
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 3000
+
+CMD ["python", "app.py"]
